@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClearCart for Amazon</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <div class="heading">
+        <img class="logo" src="assets/icon-48.png" alt="ClearCart logo">
+        <div>
+          <h1>ClearCart</h1>
+          <p id="status">Hidden on Amazon</p>
+        </div>
+      </div>
+
+      <label class="setting" for="show-sponsored">
+        <span>View sponsored</span>
+        <input id="show-sponsored" type="checkbox" role="switch">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+
+      <p class="hint">Turn this on to temporarily include ads in Amazon results.</p>
+
+      <a id="support" class="support" href="#" target="_blank" rel="noopener noreferrer" hidden>
+        <span aria-hidden="true">☕</span> Buy me a coffee
+      </a>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -44,3 +44,14 @@ input:focus-visible + .switch { outline: 3px solid #8bd1e8; outline-offset: 2px;
 }
 .support:hover { background: #ffd33d; }
 .support[hidden] { display: none; }
+fieldset { padding: 0; margin: 0; border: 0; min-width: 0; }
+fieldset:disabled { opacity: .6; }
+body { width: 360px; }
+.setting { margin-top: 12px; gap: 12px; }
+.switch { flex-shrink: 0; }
+.field-label { display: block; margin-top: 18px; font-size: 13px; font-weight: 700; }
+textarea { box-sizing: border-box; width: 100%; margin-top: 7px; padding: 9px; border: 1px solid #adbcc8; border-radius: 7px; font: 13px/1.4 Arial, sans-serif; resize: vertical; }
+button { margin-top: 8px; padding: 8px 12px; border: 1px solid #087ea4; border-radius: 7px; background: white; color: #086782; font: 700 12px Arial, sans-serif; cursor: pointer; }
+button:focus-visible, textarea:focus-visible { outline: 3px solid #8bd1e8; outline-offset: 2px; }
+.notice { margin-top: 18px; padding: 10px; border-radius: 8px; background: #e5f3ef; font-size: 12px; line-height: 1.5; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -1,15 +1,17 @@
 {
   "manifest_version": 3,
   "name": "ClearCart for Amazon",
-  "version": "1.0.0",
-  "description": "Hide sponsored Amazon products and focus on organic shopping results.",
+  "version": "1.1.0",
+  "description": "Filter sponsored listings, unusual brand patterns, and extreme list prices on Amazon and Walmart. Local, free, and explainable.",
   "icons": {
     "16": "assets/icon-16.png",
     "32": "assets/icon-32.png",
     "48": "assets/icon-48.png",
     "128": "assets/icon-128.png"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage"
+  ],
   "host_permissions": [
     "*://*.amazon.com/*",
     "*://*.amazon.in/*",
@@ -28,7 +30,8 @@
     "*://*.amazon.pl/*",
     "*://*.amazon.sg/*",
     "*://*.amazon.ae/*",
-    "*://*.amazon.sa/*"
+    "*://*.amazon.sa/*",
+    "*://www.walmart.com/*"
   ],
   "action": {
     "default_title": "ClearCart for Amazon",
@@ -58,10 +61,26 @@
         "*://*.amazon.pl/*",
         "*://*.amazon.sg/*",
         "*://*.amazon.ae/*",
-        "*://*.amazon.sa/*"
+        "*://*.amazon.sa/*",
+        "*://www.walmart.com/*"
       ],
-      "js": ["content.js"],
+      "js": [
+        "rules.js",
+        "settings.js",
+        "content.js"
+      ],
       "run_at": "document_start"
     }
-  ]
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "clearcart-for-amazon@patelpriyangu.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  }
 }

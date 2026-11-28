@@ -3,31 +3,40 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ClearCart for Amazon</title>
+    <title>ClearCart settings</title>
     <link rel="stylesheet" href="popup.css">
   </head>
   <body>
     <main>
       <div class="heading">
-        <img class="logo" src="assets/icon-48.png" alt="ClearCart logo">
-        <div>
-          <h1>ClearCart</h1>
-          <p id="status">Hidden on Amazon</p>
-        </div>
+        <img class="logo" src="assets/icon-48.png" alt="">
+        <div><h1>ClearCart</h1><p id="status" role="status">Loading preferences…</p></div>
       </div>
-
-      <label class="setting" for="show-sponsored">
-        <span>View sponsored</span>
-        <input id="show-sponsored" type="checkbox" role="switch">
-        <span class="switch" aria-hidden="true"></span>
-      </label>
-
-      <p class="hint">Turn this on to temporarily include ads in Amazon results.</p>
-
-      <a id="support" class="support" href="#" target="_blank" rel="noopener noreferrer" hidden>
-        <span aria-hidden="true">☕</span> Buy me a coffee
-      </a>
+      <p class="hint">A clearer view of Amazon &amp; Walmart search results.</p>
+      <fieldset id="controls" disabled>
+        <legend class="sr-only">Search filters</legend>
+        <label class="setting" for="show-sponsored">
+          <span>View sponsored</span><input id="show-sponsored" type="checkbox" role="switch"><span class="switch" aria-hidden="true"></span>
+        </label>
+        <label class="setting" for="filter-brands">
+          <span>Filter unusual brand patterns</span><input id="filter-brands" type="checkbox" role="switch"><span class="switch" aria-hidden="true"></span>
+        </label>
+        <p class="hint">Consonant-heavy names or all-caps names with keyword-heavy titles. Unknown brands alone are left visible.</p>
+        <label class="setting" for="filter-prices">
+          <span>Filter extreme list prices</span><input id="filter-prices" type="checkbox" role="switch"><span class="switch" aria-hidden="true"></span>
+        </label>
+        <p class="hint">List prices at least 4× the current price. A warning sign, not proof of a fake discount.</p>
+        <label class="field-label" for="trusted-brands">Brands to keep visible</label>
+        <textarea id="trusted-brands" rows="2" maxlength="4000" placeholder="For example: My Local Brand, Another Brand" aria-describedby="trusted-hint"></textarea>
+        <p id="trusted-hint" class="hint">Separate names with commas. This skips the brand filter; sponsored and price filters still apply.</p>
+        <button id="save-brands" type="button">Save brands</button>
+      </fieldset>
+      <p class="notice">Each hidden result explains why. Select <strong>Show listing</strong> to bring it back.</p>
+      <p class="hint">Filters use visible page signals. They cannot verify counterfeits, reviews, or dropshipping. All processing and new preferences stay on this device. No accounts, tracking, or paid tier.</p>
+      <a id="support" class="support" href="#" target="_blank" rel="noopener noreferrer" hidden>☕ Buy me a coffee</a>
     </main>
+    <script src="rules.js"></script>
+    <script src="settings.js"></script>
     <script src="popup.js"></script>
   </body>
 </html>

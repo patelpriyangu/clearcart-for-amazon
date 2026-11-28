@@ -1,3 +1,7 @@
 release/
 *.crx
 *.pem
+node_modules/
+output/
+*.zip
+*.xpi
